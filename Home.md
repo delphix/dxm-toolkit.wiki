@@ -8,16 +8,16 @@ Dxmc script is a single command with parameters and arguments delivered as execu
 Dxm is a single executable and argument and options ones to control different regions of Delphix Masking Engine.
 First argument after command name is a "group". The following groups are supported now:
 
-* algorithms   Algorithm group allow to control Algorithm
-* application  Application group allow to control...
-* column       Column group allow to control inventory
-* connector    Connector group allow to control environments
-* engine       engine is a group of command to add, delete...
-* environment  Environment group allow to control...
-* fileformat   Filetype group allow to control file types
-* job          Job group allow to control job
-* meta         Algorithm group allow to control Algorithm
-* ruleset      Ruleset group allow to control rulesets
+* __algorithms__   Algorithm group allow to control Algorithm
+* __application__  Application group allow to control...
+* __column__       Column group allow to control inventory
+* __connector__    Connector group allow to control environments
+* __engine__       engine is a group of command to add, delete...
+* __environment__  Environment group allow to control...
+* __fileformat__   Filetype group allow to control file types
+* __job__          Job group allow to control job
+* __meta__         Algorithm group allow to control Algorithm
+* __ruleset__      Ruleset group allow to control rulesets
 
 List of groups can be display using help option without any group name.
 ```
@@ -222,6 +222,51 @@ testeng                         env test 1                      test app 2
 ```
 
 ### Working with a connector
+
+DXM is supporting the following actions on the connector object:
+
+* adding a new connector
+```
+dxmc connector add --connectorname Ora121conn --envname "env test 1" --connectortype oracle --host 172.16.180.129 --port 1521 --schemaname scott --username scott --sid test121
+Password:
+Repeat for confirmation:
+Connector Ora121conn added
+```
+
+* testing a connector
+```
+dxmc connector test --connectorname Ora121conn
+Connector test Ora121conn succeeded
+```
+
+* fetching a list of tables from connector
+```
+dxmc connector fetch_meta --connectorname Ora121conn
+
+Engine name                     Connector name                  Table name
+==============================  ==============================  ========================================
+testeng                         Ora121conn                      BONUS
+testeng                         Ora121conn                      DEPT
+testeng                         Ora121conn                      EMP
+testeng                         Ora121conn                      SALGRADE
+```
+
+* deleting an existing connector
+```
+dxmc connector delete --connectorname Ora121conn
+Connector Ora121conn deleted
+```
+
+* listing environments
+```
+dxmc connector list
+
+Engine name                     Environment name                Connector name                  Connector type
+==============================  ==============================  ==============================  ==============================
+testeng                         env test 1                      fc1                             DELIMITED
+testeng                         env test 1                      maskingtest                     MSSQL
+testeng                         env test 1                      Ora121conn                      ORACLE
+```
 
 ### Common parameters
 
