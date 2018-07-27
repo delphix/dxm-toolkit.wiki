@@ -55,10 +55,38 @@ dxmc engine logout --engine testeng
 
 ### Connecting to Delphix Masking engines
 
-DXM can run an operation on one or all engines configured in configuration database.
+DXM can run an operation on one or all engines configured in configuration database:
 
+* _no engine parameter_ Run command for Delphix Masking Engine marked as default in configuration database
 * _--engine name_  Run command for one Delphix Masking Engine specified by _name_
 * _--engine all_   Run command for all Delphix Masking Engines defined in configuration database
+
+### Working with an environment
+
+DXM is supporting the following actions on the environment object:
+
+* adding a new environment
+```
+dxmc environment add --envname "Production App" --appname "test app 2"
+Environment Production App added
+```
+
+* deleting an existing environment
+```
+dxmc environment delete --envname "Production App"
+Environment Production App deleted
+```
+
+* listing environments
+```
+dxmc environment list
+
+Engine name                     Environment name                Application name
+==============================  ==============================  ==============================
+testeng                         env test 1                      test app 2
+```
+
+### Working with a connector
 
 ### Common parameters
 
