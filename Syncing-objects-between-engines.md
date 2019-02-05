@@ -1,0 +1,2 @@
+dxm-toolkit allows to export and import objects from Delphix Engine into file system using a synchronization API.
+__dxmc sync export__ command exports objects using a binary format and together with set of depended objects and links to global objects. Version of exported objects is controlled by revision hash which is used then during an import process. 
