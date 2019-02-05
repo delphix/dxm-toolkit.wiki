@@ -18,6 +18,7 @@ First argument after command name is a "group". The following groups are support
 * __job__          Job group allow to control job
 * __meta__         Algorithm group allow to control Algorithm
 * __ruleset__      Ruleset group allow to control rulesets
+* __sync__         Sync group allow to export / import objects 
 
 List of groups can be display using help option without any group name.
 ```
@@ -279,7 +280,7 @@ testeng                         env test 1                      Ora121conn      
 
 DXM supports the following actions for jobs:
 
-* starting a job 
+* starting a job
 ```
 dxmc job start --engine dbw-k --envname SQLServer --jobname Cust5a_1tbl1col
 Waiting for job Cust5a_1tbl1col to start processing rows
@@ -289,4 +290,3 @@ Masking job Cust5a_1tbl1col finished.
 ```
 
 ```
-
